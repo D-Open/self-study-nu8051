@@ -21,12 +21,12 @@
     meta: {
       title: "MS51FB9AE Bare-Metal Firmware",
       subtitle: L("Self-contained offline course on KIT_VDK v1.0", "Khóa học offline trên KIT_VDK v1.0"),
-      phase: L("Curriculum Review + Part I–III lessons (draft)", "Curriculum Review + lesson Part I–III (bản nháp)"),
-      version: "0.8-review",
+      phase: L("Curriculum Review + Part I–IV lessons (draft)", "Curriculum Review + lesson Part I–IV (bản nháp)"),
+      version: "0.9-review",
       date: "2026-12-05",
       spec: "TrainingCourse/training-course-v2.md",
-      note: L("This version contains the approved Part → Chapter structure, its analysis, and draft lessons for Part I (Ch 01–04), Part II (Ch 05–08) and Part III (Ch 09–11). Document inconsistencies found while writing are collected in doc-inconsistencies.md. Later Parts are generated one at a time after each review.",
-              "Bản này gồm cấu trúc Part → Chapter đã duyệt, phần phân tích, và bản nháp lesson của Part I (Ch 01–04), Part II (Ch 05–08) và Part III (Ch 09–11). Các mâu thuẫn tài liệu tìm thấy trong lúc soạn được tổng hợp trong doc-inconsistencies.md. Các Part sau được sinh lần lượt sau mỗi lần duyệt.")
+      note: L("This version contains the approved Part → Chapter structure, its analysis, and draft lessons for Part I (Ch 01–04), Part II (Ch 05–08), Part III (Ch 09–11) and Part IV (Ch 12–16). Document inconsistencies found while writing are collected in doc-inconsistencies.md. Later Parts are generated one at a time after each review.",
+              "Bản này gồm cấu trúc Part → Chapter đã duyệt, phần phân tích, và bản nháp lesson của Part I (Ch 01–04), Part II (Ch 05–08), Part III (Ch 09–11) và Part IV (Ch 12–16). Các mâu thuẫn tài liệu tìm thấy trong lúc soạn được tổng hợp trong doc-inconsistencies.md. Các Part sau được sinh lần lượt sau mỗi lần duyệt.")
     },
 
     /* ------------------------------------------------------------ sources */
@@ -263,13 +263,13 @@
       },
       ch05: {
         num: "05", w: 0.5, part: "p2", title: L("8051 core & memory map", "Lõi 8051 & bản đồ bộ nhớ"),
-        scope: L("Program memory, internal RAM (data/idata), XRAM via MOVX, SFR space, dual DPTR, stack; what the compiler places where and why it matters on 256 B + 1 KB.", "Program memory, RAM nội (data/idata), XRAM qua MOVX, vùng SFR, dual DPTR, stack; compiler đặt gì ở đâu và tại sao điều đó quan trọng với 256 B + 1 KB."),
-        objectives: [L("Draw the full memory map of the MS51FB9AE.", "Vẽ bản đồ bộ nhớ đầy đủ của MS51FB9AE."), L("Predict and verify where variables end up.", "Dự đoán và kiểm chứng vị trí đặt biến."), L("Detect stack overflow risk from a build map.", "Phát hiện nguy cơ tràn stack từ map file.")],
+        scope: L("Program memory, internal RAM (data/idata), XRAM via MOVX, SFR space, dual DPTR, stack; what the compiler places where and why it matters on 256 B + 1 KB; instruction timing from the listing and a cycle-counted busy-wait delay.", "Program memory, RAM nội (data/idata), XRAM qua MOVX, vùng SFR, dual DPTR, stack; compiler đặt gì ở đâu và tại sao điều đó quan trọng với 256 B + 1 KB; thời gian thực thi lệnh từ listing và busy-wait delay đếm theo clock."),
+        objectives: [L("Draw the full memory map of the MS51FB9AE.", "Vẽ bản đồ bộ nhớ đầy đủ của MS51FB9AE."), L("Predict and verify where variables end up.", "Dự đoán và kiểm chứng vị trí đặt biến."), L("Detect stack overflow risk from a build map.", "Phát hiện nguy cơ tràn stack từ map file."), L("Compute execution time from the assembly listing and write a delay with a known time.", "Tính thời gian thực thi từ listing assembly và viết delay có thời gian biết trước.")],
         prereq: ["ch02", "ch03"], soft: [], focus: ["dsnav", "reg", "res"],
         hw: ["mcu", "led3"], ext: ["la"], tools: ["la"], per: { mem: "P" },
         refs: [{ d: "DS", s: "6.1 Memory Organization", p: "20" }, { d: "TRM", s: "6.1.1 Program Memory", p: "22" }, { d: "TRM", s: "6.1.5 Data Memory", p: "29" }, { d: "TRM", s: "6.13 Instruction Set", p: "354" }],
         risks: [],
-        kw: ["memory map", "data", "idata", "xdata", "code", "MOVX", "DPTR", "stack"]
+        kw: ["memory map", "data", "idata", "xdata", "code", "MOVX", "DPTR", "stack", "instruction timing", "clock cycle", "busy-wait", "delay"]
       },
       ch06: {
         num: "06", w: 0.5, part: "p2", title: L("Clock system", "Hệ thống clock"),
@@ -536,11 +536,11 @@
       ch09: ["P0.4", "P0.5", "P1.5", "P1.2", "P0.7", "P0.0", "P0.1", "P0.3"],
       ch10: ["P1.2", "P0.4", "P0.5", "P1.0", "P1.5", "P2.0", "P0.0", "P0.1", "P0.3"],
       ch11: ["P1.5", "P0.4", "P0.5", "P1.2", "P0.0", "P0.1", "P0.3"],
-      ch12: ["P0.0", "P0.1"],
-      ch13: ["P1.2", "P3.0", "P1.7", "P0.0"],
-      ch14: ["P0.5", "P0.0", "P0.1"],
-      ch15: ["P1.2", "P0.0"],
-      ch16: ["P0.0"],
+      ch12: ["P0.4", "P0.5", "P1.5", "P0.0", "P0.1", "P0.3"],
+      ch13: ["P1.2", "P3.0", "P1.7", "P0.4", "P0.5", "P1.0", "P1.5", "P0.0", "P0.1", "P0.3"],
+      ch14: ["P0.5", "P0.4", "P3.0", "P1.1", "P1.2", "P0.0", "P0.1", "P0.3"],
+      ch15: ["P1.2", "P0.5", "P0.4", "P0.0", "P0.1", "P0.3"],
+      ch16: ["P0.4", "P0.5", "P1.2", "P1.5", "P0.0", "P0.1", "P0.3"],
       ch17: ["P0.6", "P0.7", "P0.0"],
       ch18: ["P1.3", "P1.4", "P0.6", "P0.7"],
       ch19: ["P1.0", "P0.0", "P0.1", "P1.1", "P0.6", "P0.7"],

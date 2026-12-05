@@ -290,7 +290,7 @@
         L("Is 24 MHz worth it for this course? List what you gain and what you pay.", "24 MHz có đáng không cho khóa học này? Liệt kê được gì và mất gì.")
       ],
       exer: [
-        { lvl: "b", v: L("Recalibrate DELAY_N for a 250 ms blink at the measured 24 MHz.", "Hiệu chỉnh lại DELAY_N cho nhấp nháy 250 ms ở 24 MHz đo được.") },
+        { lvl: "b", v: L("Rebuild <code>delay.c</code> of 05.4 with FSYS_HZ = 24000000, measure <code>delay_ms(250)</code> and <code>delay_us(100)</code> against the predicted 250.22 ms and 100.79 µs, and repeat Task 1 C/D of 05.4 at 24 MHz (M40).", "Build lại <code>delay.c</code> của 05.4 với FSYS_HZ = 24000000, đo <code>delay_ms(250)</code> và <code>delay_us(100)</code> so với giá trị dự đoán 250.22 ms và 100.79 µs, và lặp lại Bài đo 1 C/D của 05.4 ở 24 MHz (M40).") },
         { lvl: "c", v: L("Write <code>clock_init()</code> that selects 16 or 24 MHz and reports through the trace port which one is active and why.", "Viết <code>clock_init()</code> chọn 16 hoặc 24 MHz và báo qua cổng trace cái nào đang dùng và vì sao.") },
         { lvl: "x", v: L("Change the 24 MHz trim by ±1 step and measure the frequency change. Does it match the TRM's \"about 40 kHz\"?", "Đổi trim 24 MHz ±1 bước và đo thay đổi tần số. Có khớp \"khoảng 40 kHz\" của TRM không?") }
       ]

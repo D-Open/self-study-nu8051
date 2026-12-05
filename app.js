@@ -191,9 +191,9 @@
         '<div class="stat"><div class="v">' + fmtW(sumW(chIds) * HPW) + " h" + '</div><div class="k">' + t("Study hours (15 h/wk std, 30 h/wk sprint)", "Giờ học (chuẩn 15 h/tuần, nước rút 30 h/tuần)") + "</div></div>" +
         '<div class="stat"><div class="v">' + nGap + '</div><div class="k">' + t("Items to review/verify", "Mục cần duyệt/xác minh") + "</div></div>" +
         "</div>" +
-        callout("warn", t("Structure approved, Part I–III lessons in review", "Cấu trúc đã duyệt, lesson Part I–III đang review"),
-          t("<p>The Part → Chapter structure is approved. Lessons for <strong>Part I (Ch 01–04)</strong>, <strong>Part II (Ch 05–08)</strong> and <strong>Part III (Ch 09–11)</strong> are generated as drafts for review. Parts IV–VIII are <strong>not</strong> generated yet; they follow one Part at a time after each review.</p>",
-            "<p>Cấu trúc Part → Chapter đã được duyệt. Lesson của <strong>Part I (Ch 01–04)</strong>, <strong>Part II (Ch 05–08)</strong> và <strong>Part III (Ch 09–11)</strong> đã được sinh ở dạng bản nháp để review. Part IV–VIII <strong>chưa</strong> được sinh; sẽ làm lần lượt từng Part sau mỗi lần duyệt.</p>")) +
+        callout("warn", t("Structure approved, Part I–IV lessons in review", "Cấu trúc đã duyệt, lesson Part I–IV đang review"),
+          t("<p>The Part → Chapter structure is approved. Lessons for <strong>Part I (Ch 01–04)</strong>, <strong>Part II (Ch 05–08)</strong>, <strong>Part III (Ch 09–11)</strong> and <strong>Part IV (Ch 12–16)</strong> are generated as drafts for review. Parts V–VIII are <strong>not</strong> generated yet; they follow one Part at a time after each review.</p>",
+            "<p>Cấu trúc Part → Chapter đã được duyệt. Lesson của <strong>Part I (Ch 01–04)</strong>, <strong>Part II (Ch 05–08)</strong>, <strong>Part III (Ch 09–11)</strong> và <strong>Part IV (Ch 12–16)</strong> đã được sinh ở dạng bản nháp để review. Part V–VIII <strong>chưa</strong> được sinh; sẽ làm lần lượt từng Part sau mỗi lần duyệt.</p>")) +
         '<h2 id="architecture">' + t("Course architecture", "Kiến trúc khóa học") + "</h2>" +
         figure(D.layers(C), t("Skill layers: each Part builds on the Parts below it.", "Các tầng kỹ năng: mỗi Part dựa trên các Part bên dưới."), true) +
         '<h2 id="structure">' + t("Course structure", "Cấu trúc khóa học") + '</h2><div class="card-grid">' + parts + "</div>" +

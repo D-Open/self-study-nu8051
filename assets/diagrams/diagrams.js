@@ -717,6 +717,80 @@
       t("Raw input with bounce and a noise spike, the 1 ms samples, the counter and the debounced output.", "Input thô có bounce và một xung nhiễu, các mẫu 1 ms, bộ đếm và output đã debounce.")) + s + "</svg>";
   };
 
+  /* L9. From flag to vector (TRM §6.2.4 p184–187) */
+  function arrow(x1, y1, x2, y2, cls) { return '<path d="M' + x1 + " " + y1 + " L" + x2 + " " + y2 + '" class="' + (cls || "s-edge") + '" marker-end="url(#ah)"/>'; }
+  function box2(x, y, w, h, l1, l2, cls) {
+    return rect(x, y, w, h, cls || "s-box", 6) + text(x + w / 2, y + (l2 ? h / 2 - 3 : h / 2 + 5), l1, "s-text-b", "middle") +
+      (l2 ? text(x + w / 2, y + h / 2 + 14, l2, "s-text-m", "middle") : "");
+  }
+  D.irqPath = function () {
+    var W = 800, H = 250, s = rect(0, 0, W, H, "s-bg", 0);
+    var rows = [["TF0", "ET0 (IE.1)"], ["IE0", "EX0 (IE.0)"], ["PIF.n", "EPI (EIE.1)"], ["TF2", "ET2 (EIE.7)"]];
+    rows.forEach(function (r, i) {
+      var y = 18 + i * 50;
+      s += box2(10, y, 90, 42, r[0], t("flag", "cờ"), "s-box-accent") + arrow(100, y + 21, 130, y + 21);
+      s += box2(130, y, 130, 42, "AND", r[1]) + arrow(260, y + 21, 300, 110 + (i - 1.5) * 14);
+    });
+    s += box2(300, 70, 110, 80, "AND", "EA (IE.7)") + arrow(410, 110, 440, 110);
+    s += box2(440, 60, 150, 100, t("Priority", "Ưu tiên"), "IP/IPH, EIP/EIPH…", "s-box-accent");
+    s += text(515, 140, t("then natural order", "rồi thứ tự tự nhiên"), "s-text-m", "middle") + arrow(590, 110, 620, 110);
+    s += box2(620, 70, 170, 80, "LCALL vector", t("push PC only", "chỉ push PC"));
+    s += text(705, 180, t("ISR … RETI", "ISR … RETI"), "s-text-mono", "middle");
+    s += arrow(705, 150, 705, 166);
+    s += text(10, 232, t("Each source needs its flag, its own enable bit and EA. The resolver picks the highest level, then the natural order (Table 6.2-3).", "Mỗi nguồn cần cờ của nó, bit enable riêng và EA. Bộ phân xử chọn mức cao nhất, rồi theo thứ tự tự nhiên (Table 6.2-3)."), "s-text-m");
+    return svgOpen(W, H, t("From flag to vector", "Từ cờ tới vector"),
+      t("An interrupt flag passes its individual enable, the global EA and the priority resolver before the CPU calls the vector.", "Cờ interrupt đi qua bit enable riêng, EA toàn cục và bộ phân xử ưu tiên trước khi CPU gọi vector.")) + s + "</svg>";
+  };
+
+  /* L10. Preemption timeline (TRM p185) */
+  D.preempt = function () {
+    var W = 800, H = 260, s = rect(0, 0, W, H, "s-bg", 0), x0 = 150, rows = [
+      [t("main", "main"), 200], [t("T0 ISR (level 0)", "T0 ISR (mức 0)"), 140], [t("T1 ISR (level 1)", "T1 ISR (mức 1)"), 80]];
+    rows.forEach(function (r) { s += text(x0 - 10, r[1] + 20, r[0], "s-text-m", "end") + '<line x1="' + x0 + '" y1="' + (r[1] + 30) + '" x2="780" y2="' + (r[1] + 30) + '" class="s-edge-soft"/>'; });
+    function blk(x1, x2, y, cls) { return rect(x1, y + 8, x2 - x1, 22, cls, 3); }
+    s += blk(x0, 230, 200, "s-box") + blk(230, 330, 140, "s-box-accent") + blk(330, 420, 80, "s-box-warn") +
+      blk(420, 480, 140, "s-box-accent") + blk(480, 600, 200, "s-box") + blk(600, 680, 80, "s-box-warn") + blk(680, 780, 200, "s-box");
+    s += arrow(230, 50, 230, 146, "s-edge-accent") + text(230, 44, "TF0", "s-text-accent", "middle");
+    s += arrow(330, 50, 330, 86, "s-edge-warn") + text(330, 44, t("TF1: preempts", "TF1: chen ngang"), "s-text-warn", "middle");
+    s += arrow(600, 50, 600, 86, "s-edge-warn") + text(600, 44, "TF1", "s-text-warn", "middle");
+    s += text(420, 252, t("RETI returns to the interrupted ISR, not to main.", "RETI quay về ISR bị chen ngang, không về main."), "s-text-m", "middle");
+    return svgOpen(W, H, t("Two priority levels", "Hai mức ưu tiên"),
+      t("A level-1 ISR preempts a running level-0 ISR; the level-0 ISR resumes after RETI.", "ISR mức 1 chen ngang ISR mức 0 đang chạy; ISR mức 0 chạy tiếp sau RETI.")) + s + "</svg>";
+  };
+
+  /* L11. Timer0 in modes 0/1 (TRM Figure 6.5-1/2 p233) */
+  D.timer01 = function () {
+    var W = 800, H = 250, s = rect(0, 0, W, H, "s-bg", 0);
+    s += box2(10, 30, 80, 36, "FSYS") + arrow(90, 48, 120, 48);
+    s += box2(120, 20, 110, 56, "÷12 / ÷1", "T0M (CKCON.3)") + arrow(230, 48, 270, 70);
+    s += box2(10, 120, 120, 36, t("T0 pin", "chân T0"), "P0.5") + arrow(130, 138, 270, 100);
+    s += box2(270, 50, 100, 70, "C/T", "TMOD.2") + arrow(370, 85, 420, 85);
+    s += box2(420, 50, 160, 70, "TH0 : TL0", t("mode 0: 13 bit, 1: 16 bit", "mode 0: 13 bit, 1: 16 bit"), "s-box-accent") + arrow(580, 85, 620, 85);
+    s += box2(620, 60, 70, 50, "TF0", "TCON.5", "s-box-warn") + arrow(690, 85, 720, 85) + text(725, 90, "ISR 000BH", "s-text-m");
+    s += box2(270, 160, 200, 50, "TR0 AND (NOT GATE OR INT0)", t("enables counting", "cho phép đếm"));
+    s += arrow(370, 160, 400, 120);
+    s += box2(560, 160, 220, 50, t("toggle on overflow → T0 pin", "toggle mỗi lần tràn → chân T0"), "T0OE (M27)", "s-box-muted") + arrow(655, 110, 655, 160);
+    return svgOpen(W, H, t("Timer0 block, modes 0 and 1", "Khối Timer0, mode 0 và 1"),
+      t("Clock source, counter/timer select, the gate condition, the counter, the overflow flag and the optional toggle output.", "Nguồn clock, chọn counter/timer, điều kiện gate, bộ đếm, cờ tràn và toggle output tùy chọn.")) + s + "</svg>";
+  };
+
+  /* L12. Timer2 input capture (TRM Figure 6.5-5 p240, CAPCON0–4 p247–253) */
+  D.capture = function () {
+    var W = 800, H = 290, s = rect(0, 0, W, H, "s-bg", 0);
+    var pins = ["P1.2/IC0", "P1.1/IC1", "P1.0/IC2", "P0.0/IC3", "P0.4/IC3", "P0.1/IC4", "P0.3/IC5", "P0.5/IC6", "P1.5/IC7"];
+    pins.forEach(function (p, i) { s += text(80, 30 + i * 22, p, "s-text-mono", "end") + text(110, 30 + i * 22, ["0000", "0001", "0010", "0011", "0100", "0101", "0110", "0111", "1000"][i], "s-text-m", "middle") + arrow(132, 26 + i * 22, 160, 26 + i * 22); });
+    s += box2(160, 14, 90, 200, "MUX", "CAPCON3/4", "s-box-accent") + arrow(250, 114, 280, 114);
+    s += box2(280, 84, 100, 60, t("filter", "bộ lọc"), "ENFn: < 4 clk") + arrow(380, 114, 410, 114);
+    s += box2(410, 84, 100, 60, t("edge", "cạnh"), "CAPnLS") + arrow(510, 114, 540, 114);
+    s += box2(540, 70, 120, 88, "CnH : CnL", "← TH2 : TL2", "s-box-accent") + arrow(660, 114, 690, 114);
+    s += box2(690, 84, 100, 60, "CAPFn", "ISR 0063H", "s-box-warn");
+    s += box2(410, 200, 250, 50, "FSYS → T2DIV → TH2 : TL2", t("free-running Timer2", "Timer2 chạy tự do"));
+    s += arrow(600, 200, 600, 160);
+    s += text(10, 278, t("One of three channels shown. Each channel has its own mux, filter and edge detector; all share Timer2 and one vector.", "Chỉ vẽ một trong ba kênh. Mỗi kênh có mux, bộ lọc và bộ phát hiện cạnh riêng; cả ba dùng chung Timer2 và một vector."), "s-text-m");
+    return svgOpen(W, H, t("Timer2 input capture channel", "Một kênh input capture của Timer2"),
+      t("Pin select, noise filter, edge select, the capture registers fed from Timer2, and the shared flag and vector.", "Chọn chân, bộ lọc nhiễu, chọn cạnh, register capture lấy giá trị từ Timer2, cờ và vector dùng chung.")) + s + "</svg>";
+  };
+
   /* L5. KIT pinout coloured by class (wrapper for lesson pages) */
   D.kitPinout = function () { return D.pinout(window.COURSE.pins, { mode: "class" }); };
 
